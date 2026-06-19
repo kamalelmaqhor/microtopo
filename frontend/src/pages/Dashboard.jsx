@@ -1,33 +1,15 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import Header from "../components/Header";
-
-const API_URL = "http://localhost:5002/api/stats";
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  const [stats, setStats] = useState({
+  const stats = {
     projets: 0,
     documents: 0,
     partages: 0,
     utilisateurs: 0,
-  });
-
-  const loadStats = async () => {
-    try {
-      const res = await axios.get(API_URL);
-      setStats(res.data);
-    } catch (error) {
-      console.log("ERREUR STATS:", error);
-      alert("Erreur chargement statistiques");
-    }
   };
-
-  useEffect(() => {
-    loadStats();
-  }, []);
 
   return (
     <div>
